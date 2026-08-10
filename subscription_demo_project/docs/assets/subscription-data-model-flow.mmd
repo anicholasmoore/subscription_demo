@@ -1,0 +1,73 @@
+%% Editable source companion for subscription-data-model-flow.svg.
+%% This is a deliberately simplified primary-path DAG; repeated date and
+%% dimension joins are collapsed in the rendered architecture graphic.
+%% Canonical facts/dimensions and reporting marts are sibling published outputs:
+%% marts depend on the metric helpers directly, not on the canonical fact views.
+flowchart TB
+    generators["Python generators<br/>dimensions · customers · experiment · subscribers · transactions"]
+    csv["Raw CSV assets<br/>dim_* · customers · experiment_log · subscriber_events · transactions"]
+    duckdb[("DuckDB<br/>8 *_raw source tables")]
+    staging["dbt staging<br/>8 stg_sub_demo__* views"]
+
+    subgraph lifecycle["Lifecycle and subscription metrics"]
+        state[int_sub_state]
+        campaigns[int_sub_campaign_tracker]
+        cancel[int_sub_cancel_track]
+        tier[int_tier_change]
+        base[int_base_sub_model]
+        intervals[int_subscription_state_intervals]
+        context[int_subscription_lifecycle_context]
+        daily["int_subscription_daily_*_metrics"]
+
+        state --> campaigns
+        state --> base
+        campaigns --> base
+        cancel --> base
+        tier --> base
+        base --> intervals
+        intervals --> context
+        intervals --> daily
+        context --> daily
+    end
+
+    subgraph commerce["Transaction enrichment and metrics"]
+        processed[int_transactions_processed]
+        transaction_periods["int_transaction_*_period_metrics"]
+        transaction_fact[fct_transactions_enriched]
+
+        processed --> transaction_periods
+        processed --> transaction_fact
+    end
+
+    subgraph canonical["Canonical facts and dimensions"]
+        subscription_fact[fct_subscription_model]
+        lifecycle_fact[fct_subscription_lifecycle]
+        dimensions["dim_customers · dim_dates<br/>dim_campaigns · dim_subscriptions"]
+    end
+
+    subgraph marts["Reporting marts"]
+        subscription_mart[mart_subscription_metrics]
+        tier_mart[mart_subscription_metrics_by_tier]
+        campaign_mart[mart_subscription_metrics_by_campaign]
+        experiment_mart[mart_experiment_outcomes]
+    end
+
+    generators --> csv --> duckdb --> staging
+    staging --> state
+    staging --> cancel
+    staging --> tier
+    staging --> processed
+    staging --> dimensions
+    staging --> experiment_mart
+    intervals -. date-effective context .-> processed
+    base --> subscription_fact
+    context --> lifecycle_fact
+    daily --> subscription_mart
+    daily --> tier_mart
+    daily --> campaign_mart
+    transaction_periods --> subscription_mart
+    transaction_periods --> tier_mart
+    transaction_periods --> campaign_mart
+
+    classDef highlight fill:#fff7ed,stroke:#f97316,stroke-width:3px,color:#172033;
+    class cancel,tier,intervals,transaction_fact,subscription_mart highlight;

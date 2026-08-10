@@ -1,0 +1,393 @@
+transaction_generation:
+  seed: 1337
+  paths:
+    customers: data/customers.csv
+    subscriber_events: data/subscriber_events.csv
+    dim_product: data/dim_product.csv
+    dim_subscription: data/dim_subscription.csv
+    output: data/transactions.csv
+    summary: data/transaction_run_summary.csv
+  timezone: America/Chicago
+  as_of: "2026-04-26"
+  minimum_total_transactions: 100000
+
+  payer_segments:
+    no_spend: No Spend
+    any_spend: Any Spend
+    high_spend: High Spend
+
+  subscription_statuses:
+    not_subscribed: Not Subscribed
+    subscribed: Subscribed
+    cancellation_requested: Cancellation Requested
+    cancelled: Cancelled
+
+  currency_types:
+    dollars: dollars
+    gems: gems
+
+  order_statuses:
+    completed: Completed
+    cancelled: Cancelled
+    refunded: Refunded
+
+  pattern_rates:
+    Steady: 0.50
+    Seasonal: 0.35
+    Erratic: 0.15
+
+  steady_cadence_days:
+    Daily: 1
+    Weekly: 7
+    Monthly: 30
+    Bi-Monthly: 60
+
+  seasons:
+    Spring: [3, 4, 5]
+    Summer: [6, 7, 8]
+    Fall: [9, 10, 11]
+    Winter: [12, 1, 2]
+
+  order_time_window:
+    start: "06:00"
+    end: "23:30"
+
+  insert_delay_rules:
+    min_milliseconds: 100
+    max_milliseconds: 1000
+
+  spend_caps:
+    high_spend_min_annual_dollars: "1200.00"
+    high_spend_max_annual_dollars: "10000.00"
+    any_spend_max_annual_dollars: "1200.00"
+    daily_dollar_cap: "1000.00"
+    currency_quantize: "0.01"
+
+  spend_targets:
+    high_spend_annual_min: "1450.00"
+    high_spend_annual_max: "2200.00"
+    any_spend_annual_min: "20.00"
+    any_spend_annual_max: "110.00"
+
+  frequency_rules:
+    no_spend_annual_transactions_min: 1.2
+    no_spend_annual_transactions_max: 2.4
+    any_vs_no_multiplier: 5
+    high_vs_any_multiplier: 3
+    min_transactions_per_customer: 1
+    high_spend_fill_attempt_limit: 600
+    frequency_ratio_tolerance: 0.35
+
+  currency_weights_by_segment:
+    High Spend:
+      dollars: 0.95
+      gems: 0.05
+    Any Spend:
+      dollars: 0.82
+      gems: 0.18
+    No Spend:
+      dollars: 0.00
+      gems: 1.00
+
+  subscription_transaction:
+    description_template: "Subscription - {event_nm} - Subscription {subscription_id}"
+
+  product_weights:
+    - product_nm: Gems_100
+      currency_type: dollars
+      weights:
+        High Spend: 1
+        Any Spend: 8
+    - product_nm: Gems_300
+      currency_type: dollars
+      weights:
+        High Spend: 2
+        Any Spend: 7
+    - product_nm: Gems_500
+      currency_type: dollars
+      weights:
+        High Spend: 3
+        Any Spend: 6
+    - product_nm: Gems_1000
+      currency_type: dollars
+      weights:
+        High Spend: 5
+        Any Spend: 4
+    - product_nm: Gems_2500
+      currency_type: dollars
+      weights:
+        High Spend: 8
+        Any Spend: 3
+    - product_nm: Gems_5000
+      currency_type: dollars
+      weights:
+        High Spend: 12
+        Any Spend: 2
+    - product_nm: Gems_10000
+      currency_type: dollars
+      weights:
+        High Spend: 20
+        Any Spend: 1
+    - product_nm: Gems_25000
+      currency_type: dollars
+      weights:
+        High Spend: 28
+        Any Spend: 1
+    - product_nm: Boost_Level_1
+      currency_type: dollars
+      weights:
+        High Spend: 2
+        Any Spend: 6
+    - product_nm: Boost_Level_5
+      currency_type: dollars
+      weights:
+        High Spend: 4
+        Any Spend: 3
+    - product_nm: Boost_Resource_Small
+      currency_type: dollars
+      weights:
+        High Spend: 3
+        Any Spend: 5
+    - product_nm: Boost_Resource_Large
+      currency_type: dollars
+      weights:
+        High Spend: 4
+        Any Spend: 3
+    - product_nm: Boost_XP_1_Hour
+      currency_type: dollars
+      weights:
+        High Spend: 2
+        Any Spend: 8
+    - product_nm: Boost_XP_24_Hour
+      currency_type: dollars
+      weights:
+        High Spend: 6
+        Any Spend: 2
+    - product_nm: Boost_Loot_1_Hour
+      currency_type: dollars
+      weights:
+        High Spend: 2
+        Any Spend: 7
+    - product_nm: Boost_Loot_24_Hour
+      currency_type: dollars
+      weights:
+        High Spend: 6
+        Any Spend: 2
+    - product_nm: Boost_Forge_Speed
+      currency_type: dollars
+      weights:
+        High Spend: 4
+        Any Spend: 4
+    - product_nm: Boost_Guild_Raid
+      currency_type: dollars
+      weights:
+        High Spend: 5
+        Any Spend: 3
+    - product_nm: 1_gacha_roll
+      currency_type: dollars
+      weights:
+        High Spend: 1
+        Any Spend: 12
+    - product_nm: 5_gacha_roll
+      currency_type: dollars
+      weights:
+        High Spend: 2
+        Any Spend: 10
+    - product_nm: 10_gacha_roll
+      currency_type: dollars
+      weights:
+        High Spend: 4
+        Any Spend: 8
+    - product_nm: 25_gacha_roll
+      currency_type: dollars
+      weights:
+        High Spend: 8
+        Any Spend: 4
+    - product_nm: 50_gacha_roll
+      currency_type: dollars
+      weights:
+        High Spend: 12
+        Any Spend: 2
+    - product_nm: 100_gacha_roll
+      currency_type: dollars
+      weights:
+        High Spend: 20
+        Any Spend: 1
+    - product_nm: 1_legendary_roll
+      currency_type: dollars
+      weights:
+        High Spend: 5
+        Any Spend: 3
+    - product_nm: 10_legendary_roll
+      currency_type: dollars
+      weights:
+        High Spend: 16
+        Any Spend: 1
+    - product_nm: 1_slot
+      currency_type: dollars
+      weights:
+        High Spend: 2
+        Any Spend: 5
+    - product_nm: 3_slot_bundle
+      currency_type: dollars
+      weights:
+        High Spend: 4
+        Any Spend: 3
+    - product_nm: 5_slot_bundle
+      currency_type: dollars
+      weights:
+        High Spend: 6
+        Any Spend: 2
+    - product_nm: guild_roster_slot
+      currency_type: dollars
+      weights:
+        High Spend: 4
+        Any Spend: 3
+    - product_nm: Boost_Level_1
+      currency_type: gems
+      weights:
+        High Spend: 1
+        Any Spend: 4
+        No Spend: 10
+    - product_nm: Boost_Level_5
+      currency_type: gems
+      weights:
+        High Spend: 2
+        Any Spend: 2
+        No Spend: 4
+    - product_nm: Boost_Resource_Small
+      currency_type: gems
+      weights:
+        High Spend: 1
+        Any Spend: 4
+        No Spend: 12
+    - product_nm: Boost_Resource_Large
+      currency_type: gems
+      weights:
+        High Spend: 1
+        Any Spend: 2
+        No Spend: 7
+    - product_nm: Boost_XP_1_Hour
+      currency_type: gems
+      weights:
+        High Spend: 1
+        Any Spend: 5
+        No Spend: 13
+    - product_nm: Boost_XP_24_Hour
+      currency_type: gems
+      weights:
+        High Spend: 2
+        Any Spend: 2
+        No Spend: 4
+    - product_nm: Boost_Loot_1_Hour
+      currency_type: gems
+      weights:
+        High Spend: 1
+        Any Spend: 4
+        No Spend: 11
+    - product_nm: Boost_Loot_24_Hour
+      currency_type: gems
+      weights:
+        High Spend: 2
+        Any Spend: 2
+        No Spend: 4
+    - product_nm: Boost_Forge_Speed
+      currency_type: gems
+      weights:
+        High Spend: 1
+        Any Spend: 3
+        No Spend: 8
+    - product_nm: Boost_Guild_Raid
+      currency_type: gems
+      weights:
+        High Spend: 2
+        Any Spend: 2
+        No Spend: 5
+    - product_nm: 1_gacha_roll
+      currency_type: gems
+      weights:
+        High Spend: 1
+        Any Spend: 4
+        No Spend: 14
+    - product_nm: 5_gacha_roll
+      currency_type: gems
+      weights:
+        High Spend: 1
+        Any Spend: 3
+        No Spend: 7
+    - product_nm: 10_gacha_roll
+      currency_type: gems
+      weights:
+        High Spend: 1
+        Any Spend: 3
+        No Spend: 5
+    - product_nm: 25_gacha_roll
+      currency_type: gems
+      weights:
+        High Spend: 1
+        Any Spend: 2
+        No Spend: 3
+    - product_nm: 50_gacha_roll
+      currency_type: gems
+      weights:
+        High Spend: 1
+        Any Spend: 1
+        No Spend: 2
+    - product_nm: 100_gacha_roll
+      currency_type: gems
+      weights:
+        High Spend: 1
+        Any Spend: 1
+        No Spend: 1
+    - product_nm: 1_legendary_roll
+      currency_type: gems
+      weights:
+        High Spend: 1
+        Any Spend: 2
+        No Spend: 4
+    - product_nm: 10_legendary_roll
+      currency_type: gems
+      weights:
+        High Spend: 1
+        Any Spend: 1
+        No Spend: 1
+    - product_nm: 1_slot
+      currency_type: gems
+      weights:
+        High Spend: 1
+        Any Spend: 2
+        No Spend: 7
+    - product_nm: 3_slot_bundle
+      currency_type: gems
+      weights:
+        High Spend: 1
+        Any Spend: 1
+        No Spend: 3
+    - product_nm: 5_slot_bundle
+      currency_type: gems
+      weights:
+        High Spend: 1
+        Any Spend: 1
+        No Spend: 2
+    - product_nm: guild_roster_slot
+      currency_type: gems
+      weights:
+        High Spend: 1
+        Any Spend: 2
+        No Spend: 5
+
+  columns:
+    - transaction_id
+    - customer_id
+    - platform
+    - subscription_status
+    - product_uuid
+    - transaction_type
+    - source_event_id
+    - transaction_description
+    - currency_type
+    - raw_cost_value
+    - discount_amount
+    - final_charge_amount
+    - order_dttm
+    - insert_dttm

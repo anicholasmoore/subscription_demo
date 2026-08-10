@@ -1,0 +1,38 @@
+version: 2
+
+sources:
+  - name: subscription_demo_raw
+    description: Generated subscription-demo inputs loaded into DuckDB.
+    schema: main
+    tables:
+      - name: customers
+        identifier: customers_raw
+        description: Customer profiles and account status.
+
+      - name: dim_campaign
+        identifier: dim_campaign_raw
+        description: Campaign definitions and validity windows.
+
+      - name: dim_dates
+        identifier: dim_dates_raw
+        description: Generated reporting calendar.
+
+      - name: dim_product
+        identifier: dim_product_raw
+        description: Product definitions and prices.
+
+      - name: dim_subscription
+        identifier: dim_subscription_raw
+        description: Date-versioned subscription plans.
+
+      - name: experiment_log
+        identifier: experiment_log_raw
+        description: Customer experiment assignments and outcomes.
+
+      - name: subscriber_events
+        identifier: subscriber_events_raw
+        description: Subscription lifecycle events.
+
+      - name: transactions
+        identifier: transactions_raw
+        description: Purchase and subscription-charge transactions.

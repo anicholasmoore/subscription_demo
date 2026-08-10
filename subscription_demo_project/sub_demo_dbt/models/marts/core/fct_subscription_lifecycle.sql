@@ -1,0 +1,21 @@
+select
+    event_id,
+    subscriber_id,
+    customer_id,
+    lifecycle_event_name,
+    occurred_at,
+    occurred_date,
+    context_subscription_id,
+    context_program_type,
+    to_subscription_id,
+    to_program_type,
+    actual_campaign_uuid,
+    actual_campaign_code,
+    actual_campaign_name,
+    last_touch_campaign_uuid,
+    last_touch_campaign_code,
+    last_touch_campaign_name,
+    acquisition_campaign_uuid,
+    acquisition_campaign_code,
+    acquisition_campaign_name
+from {{ ref('int_subscription_lifecycle_context') }}

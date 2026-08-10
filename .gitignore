@@ -1,0 +1,11 @@
+subscription_demo_project/sub_demo_db.duckdb
+subscription_demo_project/data/customers.csv
+subscription_demo_project/data/dim_campaign.csv
+subscription_demo_project/data/dim_dates.csv
+subscription_demo_project/data/dim_product.csv
+subscription_demo_project/data/dim_subscription.csv
+subscription_demo_project/data/experiment_log.csv
+subscription_demo_project/data/subscriber_event_run_summary.csv
+subscription_demo_project/data/subscriber_events.csv
+subscription_demo_project/data/transaction_run_summary.csv
+subscription_demo_project/data/transactions.csv

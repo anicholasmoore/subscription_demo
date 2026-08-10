@@ -1,0 +1,62 @@
+customer_generation:
+  count: 100000
+  seed: 42
+  paths:
+    output: data/customers.csv
+
+  customer_id:
+    min: 10000000
+    max: 99999999
+
+  dates:
+    start: "2020-01-01"
+    as_of: "2026-04-26"
+    active_login_days: 30
+
+  statuses:
+    active: Active
+    inactive: Inactive
+
+  memberships:
+    paid: Paid
+    free: Free
+
+  rates:
+    active: 0.25
+    paid: 0.20
+    ever_subscribed: 0.30
+
+  platform_rates:
+    iOS: 0.25
+    Android: 0.50
+    Web: 0.25
+
+  paid_platform_rates:
+    iOS: 0.50
+    Web: 0.30
+    Android: 0.20
+
+  payer_segments:
+    no_spend: No Spend
+    any_spend: Any Spend
+    high_spend: High Spend
+
+  payer_segment_rates:
+    No Spend: 0.60
+    Any Spend: 0.20
+    High Spend: 0.20
+
+  paid_payer_segment_rates:
+    High Spend: 0.75
+    Any Spend: 0.25
+
+  columns:
+    - customer_id
+    - status
+    - membership
+    - subscription_history
+    - platform
+    - payer_segment
+    - join_dt
+    - last_login_dt
+    - last_update

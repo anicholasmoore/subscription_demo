@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: int_dates
+    description: Contiguous reporting calendar with five period grains and completeness flags.
+    columns:
+      - name: date_day
+        description: Calendar date and model grain.
+
+  - name: int_sub_state
+    description: State skeleton formed by Subscribe, Renew, Resubscribe, and Upgrade events.
+    columns:
+      - name: event_id
+        description: Source state event and model grain.
+
+  - name: int_sub_campaign_tracker
+    description: Actual, Last Touch, and Acquisition campaign context at state-event grain.
+    columns:
+      - name: event_id
+        description: Subscription-state event and model grain.
+      - name: actual_campaign_name
+        description: Active campaign name, or exact n/a when its UUID and code are null.
+      - name: last_touch_campaign_name
+        description: Most recent campaign name, or exact n/a when its UUID and code are null.
+      - name: acquisition_campaign_name
+        description: Opening campaign name, or exact n/a when its UUID and code are null.
+
+  - name: int_sub_cancel_track
+    description: Cancellation requests and their reversal or completed-cancellation outcomes.
+    columns:
+      - name: event_id
+        description: Cancellation-lifecycle event and model grain.
+      - name: cancellation_request_event_id
+        description: Request ID shared by a request and its matched outcome.
+
+  - name: int_tier_change
+    description: Upgrade and downgrade requests with from, to, and effective states.
+    columns:
+      - name: event_id
+        description: Initiating tier-change event and model grain.
+      - name: effective_event_id
+        description: Upgrade ID, matched renewal ID, or null for a pending downgrade.
+
+  - name: int_base_sub_model
+    description: Canonical subscription state fact with campaign and lifecycle context.
+    columns:
+      - name: event_id
+        description: Subscription-state event and model grain.
+
+  - name: int_subscription_logic_validation
+    description: Persisted QA findings at event and stable violation-code grain.
+    columns:
+      - name: event_id
+        description: Event associated with the finding.
+      - name: violation_code
+        description: Stable machine-readable rule identifier.
+      - name: severity
+        description: Error or warning routing for singular tests.
+      - name: violation_detail
+        description: Concise diagnostic context.
+
+  - name: int_subscription_state_intervals
+    description: Timestamp-effective bounds for each canonical subscription state.
+    columns:
+      - name: event_id
+        description: Subscription-state event and model grain.
+
+  - name: int_transactions_processed
+    description: Transaction fact logic with product, currency, discount, and active-state context.
+    columns:
+      - name: transaction_id
+        description: Source transaction and model grain.
+
+  - name: int_subscription_lifecycle_context
+    description: Cancellation and effective tier events with terminal tier and campaign context.
+    columns:
+      - name: event_id
+        description: Lifecycle source event and model grain.
+
+  - name: int_subscription_opening_cohort_cancellations
+    description: Completed cancellations attributed to the tier and campaign context open at period start.
+    columns:
+      - name: cancellation_event_id
+        description: Completed cancellation event; repeated once per reporting grain.
+      - name: time_grain
+        description: Daily, weekly, monthly, quarterly, or annual opening cohort.
+      - name: period_start_date
+        description: Start of the cohort denominator period.
+
+  - name: int_subscription_daily_metrics
+    description: Daily overall end-of-day stock and in-day subscription flows.
+    columns:
+      - name: date_day
+        description: Business date and model grain.
+
+  - name: int_subscription_daily_tier_metrics
+    description: Daily subscription stock and flows by stable plan and program type.
+
+  - name: int_subscription_daily_campaign_metrics
+    description: Active-range daily stock and flows by campaign perspective and UUID.
+
+  - name: int_transaction_period_metrics
+    description: Transaction measures at daily, weekly, monthly, quarterly, and annual grain.
+
+  - name: int_transaction_tier_period_metrics
+    description: Five-grain transaction measures by subscription tier.
+
+  - name: int_transaction_campaign_period_metrics
+    description: Five-grain transaction measures by campaign perspective and UUID.
