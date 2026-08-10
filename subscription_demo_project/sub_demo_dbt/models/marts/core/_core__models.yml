@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: dim_dates
+    description: Reporting calendar; staging owns its key contract.
+
+  - name: dim_customers
+    description: Public customer dimension.
+
+  - name: dim_campaigns
+    description: Public campaign dimension.
+
+  - name: dim_subscriptions
+    description: Public date-effective subscription dimension.
+
+  - name: fct_subscription_model
+    description: Public subscription-state fact.
+    columns:
+      - name: subscription_version_id
+        description: Date-effective dim_subscriptions join key.
+
+  - name: fct_subscription_lifecycle
+    description: Public contextualized cancellation and tier-movement fact.
+
+  - name: fct_transactions_enriched
+    description: Public transaction fact with product and active-subscription context.
+    columns:
+      - name: active_subscription_version_id
+        description: Date-effective dim_subscriptions key when actively subscribed.

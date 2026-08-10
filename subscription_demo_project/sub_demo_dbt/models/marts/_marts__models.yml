@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: mart_subscription_metrics
+    description: One row per reporting grain and period with overall subscription KPIs.
+
+  - name: mart_subscription_metrics_by_tier
+    description: One row per reporting grain, period, and subscription tier.
+
+  - name: mart_subscription_metrics_by_campaign
+    description: One row per reporting grain, period, campaign perspective, and campaign UUID.
+
+  - name: mart_experiment_outcomes
+    description: One descriptive adoption funnel per experiment and arm; not causal lift.

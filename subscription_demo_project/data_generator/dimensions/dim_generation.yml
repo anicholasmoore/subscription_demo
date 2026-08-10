@@ -1,0 +1,347 @@
+dim_generation:
+  seed: 20260527
+  uuid_namespace: "3b670f88-90bd-4d13-a793-a589fb35661d"
+  null_value: "NULL"
+
+  paths:
+    dim_campaign: data/dim_campaign.csv
+    dim_dates: data/dim_dates.csv
+    dim_product: data/dim_product.csv
+    dim_subscription: data/dim_subscription.csv
+
+  dates:
+    start_date: "2020-01-01"
+    end_date: "2026-04-26"
+    business_timezone: America/Chicago
+
+  campaign:
+    count: 150
+    type_counts:
+      Acquisition: 83
+      Retention: 52
+      Upgrade: 15
+    type_tokens:
+      Acquisition: Acq
+      Retention: Retention
+      Upgrade: Upgrade
+    valid_start_min: "2022-01-01"
+    valid_start_max: "2026-04-26"
+    duration_types:
+      year_long:
+        weight: 0.35
+        min_days: 350
+        max_days: 370
+      seasonal:
+        weight: 0.40
+        min_days: 91
+        max_days: 130
+      sporadic:
+        weight: 0.25
+        min_days: 7
+        max_days: 30
+    benefit_duration_cycles:
+      Acquisition:
+        min: 1
+        max: 4
+      Retention:
+        min: 1
+        max: 3
+      Upgrade:
+        min: 1
+        max: 2
+    discount_amt:
+      Acquisition:
+        min: "2.00"
+        max: "6.00"
+        increment: "0.50"
+      Retention:
+        min: "1.50"
+        max: "5.00"
+        increment: "0.50"
+      Upgrade:
+        min: "1.00"
+        max: "3.00"
+        increment: "0.50"
+    terms:
+      - Abyss
+      - Adventurer
+      - Arcane_Rune
+      - Boss_Rush
+      - Catacomb
+      - Crystal_Cavern
+      - Dragon_Hoard
+      - Dungeon_Delve
+      - Enchanted_Map
+      - Fire_Mage
+      - Forgotten_Crypt
+      - Minion_Market
+      - Heroic_Quest
+      - Infernal_Key
+      - Iron_Gate
+      - Loot_Vault
+      - Moonlit_Tower
+      - Mystic_Portal
+      - Necro_Lair
+      - Phantom_Blade
+      - Quest_Board
+      - Raid_Night
+      - Relic_Hunt
+      - Rune_Forge
+      - Shadow_Hall
+      - Spellbook
+      - Treasure_Room
+      - Trial_Depths
+      - Underkeep
+      - Vaultbreaker
+    name_suffixes:
+      Acquisition:
+        - Awakening
+        - Invitation
+        - First Delve
+        - Starter Quest
+      Retention:
+        - Keep Exploring
+        - Stay Adventuring
+        - Return Bonus
+        - Campfire Rest
+      Upgrade:
+        - Rank Up
+        - Ascension
+        - Power Spike
+        - Champion Trial
+
+  product:
+    subscription_discount_eligible:
+      eligible: "Y"
+      not_eligible: "N"
+    categories:
+      - Gems
+      - Boosts
+      - Rolls
+      - Chara_Slot
+    gem_value_usd_reference_rate: "0.01"
+    target_gem_price_ratio_to_usd: "0.85"
+    gem_price_ratio_tolerance: "0.005"
+    catalog:
+      - product_nm: Gems_100
+        product_category: Gems
+        is_subscription_discount_eligible: "N"
+        usd_price: "0.99"
+        gem_cost: "NULL"
+      - product_nm: Gems_300
+        product_category: Gems
+        is_subscription_discount_eligible: "N"
+        usd_price: "2.49"
+        gem_cost: "NULL"
+      - product_nm: Gems_500
+        product_category: Gems
+        is_subscription_discount_eligible: "N"
+        usd_price: "3.99"
+        gem_cost: "NULL"
+      - product_nm: Gems_1000
+        product_category: Gems
+        is_subscription_discount_eligible: "N"
+        usd_price: "6.99"
+        gem_cost: "NULL"
+      - product_nm: Gems_2500
+        product_category: Gems
+        is_subscription_discount_eligible: "N"
+        usd_price: "14.99"
+        gem_cost: "NULL"
+      - product_nm: Gems_5000
+        product_category: Gems
+        is_subscription_discount_eligible: "N"
+        usd_price: "27.99"
+        gem_cost: "NULL"
+      - product_nm: Gems_10000
+        product_category: Gems
+        is_subscription_discount_eligible: "N"
+        usd_price: "49.99"
+        gem_cost: "NULL"
+      - product_nm: Gems_25000
+        product_category: Gems
+        is_subscription_discount_eligible: "N"
+        usd_price: "99.99"
+        gem_cost: "NULL"
+      - product_nm: Boost_Level_1
+        product_category: Boosts
+        is_subscription_discount_eligible: "Y"
+        usd_price: "4.99"
+        gem_cost: "424"
+      - product_nm: Boost_Level_5
+        product_category: Boosts
+        is_subscription_discount_eligible: "Y"
+        usd_price: "12.99"
+        gem_cost: "1104"
+      - product_nm: Boost_Resource_Small
+        product_category: Boosts
+        is_subscription_discount_eligible: "Y"
+        usd_price: "3.99"
+        gem_cost: "339"
+      - product_nm: Boost_Resource_Large
+        product_category: Boosts
+        is_subscription_discount_eligible: "Y"
+        usd_price: "8.99"
+        gem_cost: "764"
+      - product_nm: Boost_XP_1_Hour
+        product_category: Boosts
+        is_subscription_discount_eligible: "Y"
+        usd_price: "2.99"
+        gem_cost: "254"
+      - product_nm: Boost_XP_24_Hour
+        product_category: Boosts
+        is_subscription_discount_eligible: "Y"
+        usd_price: "14.99"
+        gem_cost: "1274"
+      - product_nm: Boost_Loot_1_Hour
+        product_category: Boosts
+        is_subscription_discount_eligible: "Y"
+        usd_price: "3.99"
+        gem_cost: "339"
+      - product_nm: Boost_Loot_24_Hour
+        product_category: Boosts
+        is_subscription_discount_eligible: "Y"
+        usd_price: "17.99"
+        gem_cost: "1529"
+      - product_nm: Boost_Forge_Speed
+        product_category: Boosts
+        is_subscription_discount_eligible: "Y"
+        usd_price: "5.99"
+        gem_cost: "509"
+      - product_nm: Boost_Guild_Raid
+        product_category: Boosts
+        is_subscription_discount_eligible: "Y"
+        usd_price: "11.99"
+        gem_cost: "1019"
+      - product_nm: 1_gacha_roll
+        product_category: Rolls
+        is_subscription_discount_eligible: "Y"
+        usd_price: "0.99"
+        gem_cost: "84"
+      - product_nm: 5_gacha_roll
+        product_category: Rolls
+        is_subscription_discount_eligible: "Y"
+        usd_price: "3.99"
+        gem_cost: "339"
+      - product_nm: 10_gacha_roll
+        product_category: Rolls
+        is_subscription_discount_eligible: "Y"
+        usd_price: "7.99"
+        gem_cost: "679"
+      - product_nm: 25_gacha_roll
+        product_category: Rolls
+        is_subscription_discount_eligible: "Y"
+        usd_price: "18.99"
+        gem_cost: "1614"
+      - product_nm: 50_gacha_roll
+        product_category: Rolls
+        is_subscription_discount_eligible: "Y"
+        usd_price: "34.99"
+        gem_cost: "2974"
+      - product_nm: 100_gacha_roll
+        product_category: Rolls
+        is_subscription_discount_eligible: "Y"
+        usd_price: "64.99"
+        gem_cost: "5524"
+      - product_nm: 1_legendary_roll
+        product_category: Rolls
+        is_subscription_discount_eligible: "Y"
+        usd_price: "4.99"
+        gem_cost: "424"
+      - product_nm: 10_legendary_roll
+        product_category: Rolls
+        is_subscription_discount_eligible: "Y"
+        usd_price: "44.99"
+        gem_cost: "3824"
+      - product_nm: 1_slot
+        product_category: Chara_Slot
+        is_subscription_discount_eligible: "Y"
+        usd_price: "6.99"
+        gem_cost: "594"
+      - product_nm: 3_slot_bundle
+        product_category: Chara_Slot
+        is_subscription_discount_eligible: "Y"
+        usd_price: "17.99"
+        gem_cost: "1529"
+      - product_nm: 5_slot_bundle
+        product_category: Chara_Slot
+        is_subscription_discount_eligible: "Y"
+        usd_price: "27.99"
+        gem_cost: "2379"
+      - product_nm: guild_roster_slot
+        product_category: Chara_Slot
+        is_subscription_discount_eligible: "Y"
+        usd_price: "9.99"
+        gem_cost: "849"
+
+  subscription:
+    programs:
+      - subscription_version_id: 1
+        subscription_id: 1
+        program_tp: adventurer
+        availability_phase: All Users
+        amt: "7.99"
+        purchase_discount: "0.00"
+        start_dt: "2020-01-01"
+        end_dt: "2026-04-26"
+      - subscription_version_id: 2
+        subscription_id: 2
+        program_tp: hero
+        availability_phase: All Users
+        amt: "10.99"
+        purchase_discount: "0.05"
+        start_dt: "2020-01-01"
+        end_dt: "2026-04-26"
+      - subscription_version_id: 3
+        subscription_id: 3
+        program_tp: legend
+        availability_phase: All Users
+        amt: "15.99"
+        purchase_discount: "0.10"
+        start_dt: "2020-01-01"
+        end_dt: "2026-04-26"
+      - subscription_version_id: 4
+        subscription_id: 4
+        program_tp: dungeon_master
+        availability_phase: Experimental
+        amt: "19.99"
+        purchase_discount: "0.15"
+        start_dt: "2025-01-07"
+        end_dt: "2025-03-01"
+      - subscription_version_id: 5
+        subscription_id: 4
+        program_tp: dungeon_master
+        availability_phase: All Users
+        amt: "19.99"
+        purchase_discount: "0.15"
+        start_dt: "2025-03-02"
+        end_dt: "2026-04-26"
+
+  columns:
+    dim_campaign:
+      - campaign_uuid
+      - campaign_cd
+      - campaign_nm
+      - type
+      - benefit_duration_cycles
+      - discount_amt
+      - valid_start_dt
+      - valid_end_dt
+    dim_dates:
+      - date_day
+    dim_product:
+      - product_uuid
+      - product_nm
+      - product_category
+      - is_subscription_discount_eligible
+      - usd_price
+      - gem_cost
+    dim_subscription:
+      - subscription_version_id
+      - subscription_id
+      - program_tp
+      - availability_phase
+      - amt
+      - purchase_discount
+      - start_dt
+      - end_dt

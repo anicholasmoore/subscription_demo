@@ -1,0 +1,221 @@
+subscriber_events:
+  seed: 86
+  paths:
+    customers: data/customers.csv
+    dim_campaign: data/dim_campaign.csv
+    dim_subscription: data/dim_subscription.csv
+    experiment_log: data/experiment_log.csv
+    output: data/subscriber_events.csv
+    summary: data/subscriber_event_run_summary.csv
+  timezone: America/Chicago
+  subscriber_id_namespace: "5ea5828b-f1d9-45dd-b888-455d59bf9d91"
+  membership_days: 30
+  max_events_per_customer: 500
+
+  paid_membership: Paid
+  customer_subscription_history:
+    column: subscription_history
+    ever: Ever Subscribed
+    never: Never Subscribed
+  customer_statuses:
+    active: Active
+    inactive: Inactive
+
+  friction_labels:
+    low: Low
+    medium: Medium
+    high: High
+  friction_rates:
+    High: 0.50
+    Medium: 0.30
+    Low: 0.20
+
+  tier_order:
+    - "1"
+    - "2"
+    - "3"
+    - "4"
+  tier_prices:
+    "1": "7.99"
+    "2": "10.99"
+    "3": "15.99"
+    "4": "19.99"
+  initial_program_weights:
+    "1": 0.80
+    "2": 0.10
+    "3": 0.10
+    "4": 0.00
+  campaign_codes: []
+
+  population_targets:
+    initial_checkpoint: "2020-04-01"
+    initial_share: 0.05
+    pre_experiment_checkpoint: "2025-01-07"
+    pre_experiment_share: 0.18
+    final_checkpoint: "2026-04-26"
+    final_share: 0.30
+    tolerance_points: 0.01
+
+  seasonality_weights:
+    "1": 0.80
+    "2": 0.80
+    "3": 0.80
+    "4": 0.80
+    "5": 1.20
+    "6": 1.50
+    "7": 1.50
+    "8": 1.50
+    "9": 1.20
+    "10": 0.80
+    "11": 0.80
+    "12": 0.80
+
+  tenure_rules:
+    median_days:
+      High: 60
+      Medium: 120
+      Low: 180
+    payer_modifiers:
+      Any Spend: 1.00
+      High Spend: 1.20
+      No Spend: 0.85
+    lognormal_sigma: 0.90
+    min_days: 30
+    max_days: 720
+    multiple_episode_probability: 0.30
+
+  churn_rules:
+    billing_cycle_days: 30
+    relative_propensity:
+      High: 7.5
+      Medium: 2.0
+      Low: 0.5
+    tier_multipliers:
+      "1": 1.10
+      "2": 1.00
+      "3": 0.85
+      "4": 0.75
+
+  tier_distribution_targets:
+    pre_experiment_start:
+      "1": 0.80
+      "2": 0.10
+      "3": 0.10
+    pre_experiment_end:
+      "1": 0.50
+      "2": 0.30
+      "3": 0.20
+
+  dungeon_master_rules:
+    experiment_start: "2025-01-07"
+    experiment_end: "2025-03-01"
+    public_launch: "2025-03-02"
+    launch_active_share: 0.06
+    end_active_share: 0.10
+    experiment_adopter_churn_before_end_max: 0.05
+
+  campaign_rules:
+    acquisition_subscribe_probability: 0.75
+    acquisition_resubscribe_probability: 0.25
+    upgrade_probability: 0.20
+    customer_unique_campaigns: true
+    overwrite_precedence:
+      Acquisition: 1
+      Upgrade: 2
+      Retention: 3
+
+  experiment_rules:
+    experiment_nm: Dungeon_master_Test
+    eligible_arm: Dungeon_master_Eligible
+    not_allowed_arm: Dungeon_master_Not_Allowed
+    min_adopter_count: 700
+    max_adopter_count: 1000
+
+  cancellation_reversal_rules:
+    base_probability:
+      High: 0.12
+      Medium: 0.25
+      Low: 0.40
+    high_spend_bonus: 0.10
+    premium_tier_bonus: 0.10
+    max_probability: 0.65
+    min_hours_before_boundary: 24
+
+  retention_offer_rules:
+    high_value_probability: 0.55
+    low_friction_lower_tier_probability: 0.30
+
+  subscription_statuses:
+    subscribed: Subscribed
+    cancellation_requested: Cancellation Requested
+    cancelled: Cancelled
+
+  events:
+    subscribe: Subscribe
+    renew: Renew
+    upgrade: Upgrade
+    downgrade: Downgrade
+    apply_campaign: Apply Campaign
+    cancellation_request: Cancellation Request
+    reverse_cancellation_request: Reverse Cancellation Request
+    cancellation: Cancellation
+    resubscribe: Resubscribe
+
+  event_time_windows:
+    subscribe_start: "09:00"
+    fallback_subscribe_start: "08:00"
+    max_event: "17:00"
+
+  insert_delay_rules:
+    min_milliseconds: 5
+    max_milliseconds: 1500
+
+  subscription_start_rules:
+    latest_start_max_days: 180
+
+  payment_amounts:
+    no_payment: "0.00"
+    currency_quantize: "0.01"
+
+  cycle_action_rules:
+    medium_behavior_cooldown_days: 90
+    medium_action_probability: 0.10
+    high_action_probability: 0.18
+    high_second_action_probability: 0.05
+    action_start_offset_days: 2
+    action_end_offset_days: 2
+    action_spacing_days: 1
+
+  cancellation_rules:
+    return_gap_days: 60
+    medium_probability: 0.04
+    high_probability: 0.12
+    request_lead_hours: 24
+    request_after_cycle_start_minutes: 5
+
+  resubscribe_rules:
+    earliest_days_after_cancellation: 7
+    medium_gap_days: 120
+    high_gap_days: 45
+    medium_probability: 0.65
+    high_probability: 0.80
+    medium_max_cancellations: 1
+
+  columns:
+    - event_id
+    - subscriber_id
+    - customer_id
+    - event_seq
+    - friction_tp
+    - event_nm
+    - event_dt
+    - insert_dt
+    - renewal_dt
+    - subscription_id
+    - pending_subscription_id
+    - gross_payment_amt
+    - discount_amt
+    - net_payment_amt
+    - active_campaign_id
+    - pending_campaign_cd
+    - subscription_status

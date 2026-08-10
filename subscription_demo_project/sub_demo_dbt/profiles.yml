@@ -1,0 +1,13 @@
+sub_demo_dbt:
+  outputs:
+    dev:
+      type: duckdb
+      path: ../sub_demo_db.duckdb
+      threads: 1
+
+    prod:
+      type: duckdb
+      path: prod.duckdb
+      threads: 4
+
+  target: dev

@@ -1,0 +1,169 @@
+version: 2
+
+models:
+  - name: stg_sub_demo__dim_dates
+    description: Typed reporting calendar.
+    columns:
+      - name: date_day
+        description: Calendar date and model grain.
+        data_tests: [unique, not_null]
+
+  - name: stg_sub_demo__customers
+    description: Normalized customer profiles.
+    columns:
+      - name: customer_id
+        description: Customer identifier and model grain.
+        data_tests: [unique, not_null]
+
+  - name: stg_sub_demo__dim_campaign
+    description: Normalized campaign definitions.
+    columns:
+      - name: campaign_uuid
+        description: Campaign identifier and model grain.
+        data_tests: [unique, not_null]
+      - name: campaign_code
+        description: Unique business campaign code.
+        data_tests: [unique, not_null]
+
+  - name: stg_sub_demo__dim_product
+    description: Normalized product definitions and prices.
+    columns:
+      - name: product_uuid
+        description: Product identifier and model grain.
+        data_tests: [unique, not_null]
+
+  - name: stg_sub_demo__dim_subscription
+    description: Normalized date-versioned subscription plans.
+    columns:
+      - name: subscription_version_id
+        description: Version identifier and model grain.
+        data_tests: [unique, not_null]
+      - name: subscription_id
+        description: Stable plan identifier shared across versions.
+        data_tests: [not_null]
+
+  - name: stg_sub_demo__experiment_log
+    description: Normalized experiment assignments and outcomes.
+    columns:
+      - name: experiment_customer_uuid
+        description: Assignment identifier and model grain.
+        data_tests: [unique, not_null]
+      - name: experiment_arm
+        description: Assigned experimental arm.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Dungeon_master_Eligible', 'Dungeon_master_Not_Allowed']
+      - name: customer_id
+        description: Assigned customer.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_sub_demo__customers')
+                field: customer_id
+
+  - name: stg_sub_demo__subscriber_events
+    description: Normalized subscription lifecycle events.
+    columns:
+      - name: event_id
+        description: Event identifier and model grain.
+        data_tests: [unique, not_null]
+      - name: subscriber_id
+        description: Subscription episode identifier.
+        data_tests: [not_null]
+      - name: customer_id
+        description: Customer associated with the event.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_sub_demo__customers')
+                field: customer_id
+      - name: event_name
+        description: Lifecycle action that drives downstream state logic.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Apply Campaign', 'Cancellation', 'Cancellation Request', 'Reverse Cancellation Request', 'Downgrade', 'Renew', 'Resubscribe', 'Subscribe', 'Upgrade']
+      - name: subscription_id
+        description: Plan active after the event, when applicable.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_sub_demo__dim_subscription')
+                field: subscription_id
+      - name: pending_subscription_id
+        description: Requested plan for the next renewal.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_sub_demo__dim_subscription')
+                field: subscription_id
+      - name: campaign_uuid
+        description: Campaign active on the event.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_sub_demo__dim_campaign')
+                field: campaign_uuid
+      - name: pending_campaign_code
+        description: Campaign requested for the next renewal.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_sub_demo__dim_campaign')
+                field: campaign_code
+      - name: subscription_status
+        description: Subscription state after the event.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Cancellation Requested', 'Cancelled', 'Subscribed']
+
+  - name: stg_sub_demo__transactions
+    description: Normalized purchase and subscription-charge transactions.
+    columns:
+      - name: transaction_id
+        description: Transaction identifier and model grain.
+        data_tests: [unique, not_null]
+      - name: customer_id
+        description: Customer associated with the transaction.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_sub_demo__customers')
+                field: customer_id
+      - name: subscription_status
+        description: Source subscription state used for interval validation.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Cancellation Requested', 'Cancelled', 'Not Subscribed', 'Subscribed']
+      - name: product_uuid
+        description: Purchased product, when applicable.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_sub_demo__dim_product')
+                field: product_uuid
+      - name: transaction_type
+        description: Purchase or subscription-charge branch.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['organic', 'subscription']
+      - name: subscription_event_id
+        description: Source event for a subscription charge.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_sub_demo__subscriber_events')
+                field: event_id
+      - name: currency_type
+        description: Currency branch used for monetary projections.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['dollars', 'gems']
