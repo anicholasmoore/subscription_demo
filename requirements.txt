@@ -1,0 +1,5 @@
+dbt-core==1.11.7
+dbt-duckdb==1.10.1
+duckdb==1.5.1
+PyYAML==6.0.3
+tzdata==2026.1
